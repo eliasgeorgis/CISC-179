@@ -1,1 +1,15 @@
+import os
+from PIL import Image
 
+
+def convert_to_grayscale(folder="Final"):
+    new_folder = os.path.join(folder, "Grayscale")
+    os.makedirs(new_folder, exist_ok=True)
+
+    for i in range(1, 5):
+        image = Image.open(os.path.join(folder, f"Picture{i}.jpg"))
+        gray_image = image.convert("L")
+        gray_image.save(os.path.join(new_folder, f"Picture{i}.png"))
+
+
+convert_to_grayscale()
